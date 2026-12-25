@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:"
+    >
+    <title>RC // Crawler</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="renderer.js" defer></script>
+  </head>
+  <body>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">RC<span>//</span></div>
+          <div class="brand-name">CRAWLER<span>REMOTE SYSTEMS</span></div>
+        </div>
+
+        <div class="side-section">
+          <div class="section-label">SYSTEM STATUS</div>
+          <div class="status-row">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="connection-text">INITIALIZING LINK</span>
+          </div>
+          <div class="side-caption">MQTT SECURE CHANNEL</div>
+        </div>
+
+        <div class="side-section">
+          <div class="section-label">BROKER</div>
+          <div class="side-value" id="broker-host"></div>
+          <div class="side-caption">TLS / PORT <span id="broker-port"></span></div>
+        </div>
+
+        <div class="side-section">
+          <div class="section-label">COMMAND TOPIC</div>
+          <div class="side-value" id="command-topic"></div>
+        </div>
+
+        <div class="side-section key-guide">
+          <div class="section-label">INPUT MONITOR</div>
+          <div class="key-grid" aria-label="Live keyboard input monitor">
+            <kbd data-key="arrowup">↑</kbd>
+            <kbd data-key="w">W</kbd>
+            <kbd data-key="arrowleft">←</kbd>
+            <kbd data-key="a">A</kbd>
+            <kbd data-key="arrowdown">↓</kbd>
+            <kbd data-key="s">S</kbd>
+            <kbd data-key="arrowright">→</kbd>
+            <kbd data-key="d">D</kbd>
+          </div>
+          <div class="key-guide-space"><kbd data-key=" ">SPACE</kbd><span>STOP</span></div>
+          <p>Release a movement key to brake.</p>
+        </div>
+
+        <section class="system-monitor" aria-label="System monitor display">
+          <div class="system-monitor-heading">
+            <span>PANEL</span>
+            <span>SYSTEM</span>
+          </div>
+          <div class="system-clock" id="system-clock">--:--:--</div>
+
+          <div class="system-meta">
+            <div><span>DATE</span><strong id="system-date">---</strong></div>
+            <div><span>UPTIME</span><strong>00d 00:00</strong></div>
+            <div><span>TYPE</span><strong>WIN</strong></div>
+            <div><span>POWER</span><strong>AC</strong></div>
+          </div>
+
+          <div class="machine-row">
+            <span>MANUFACTURER / MODEL</span>
+            <strong>HP PAVILION GAMING</strong>
+          </div>
+          <div class="machine-row">
+            <span>PROCESSOR</span>
+            <strong>RYZEN 5 4600H</strong>
+          </div>
+
+          <div class="system-block">
+            <div class="system-block-heading"><span>CPU USAGE</span><span>12 THREADS</span></div>
+            <div class="cpu-graph" aria-hidden="true">
+              <span class="cpu-label"># 1-6</span>
+              <svg viewBox="0 0 220 36" preserveAspectRatio="none">
+                <path d="M0 25 L18 22 L30 26 L43 18 L57 21 L70 12 L84 19 L97 16 L110 23 L124 18 L137 20 L150 8 L161 17 L173 6 L185 12 L198 4 L210 10 L220 3"/>
+                <path d="M0 28 L18 27 L30 23 L43 25 L57 18 L70 23 L84 15 L97 21 L110 19 L124 24 L137 16 L150 20 L161 13 L173 19 L185 9 L198 14 L210 7 L220 9"/>
+              </svg>
+              <span class="cpu-average">AVG 55%</span>
+            </div>
+            <div class="cpu-graph" aria-hidden="true">
+              <span class="cpu-label"># 7-12</span>
+              <svg viewBox="0 0 220 36" preserveAspectRatio="none">
+                <path d="M0 23 L15 19 L28 25 L42 17 L57 22 L71 14 L84 21 L97 13 L111 19 L125 17 L139 22 L152 9 L165 15 L178 5 L191 12 L204 7 L220 11"/>
+                <path d="M0 27 L15 24 L28 21 L42 23 L57 16 L71 20 L84 14 L97 18 L111 14 L125 22 L139 17 L152 19 L165 11 L178 17 L191 8 L204 14 L220 8"/>
+              </svg>
+              <span class="cpu-average">AVG 52%</span>
+            </div>
+          </div>
+
+          <div class="core-stats">
+            <div><span>CORES</span><strong>12</strong></div>
+            <div><span>SPEED</span><strong>3.0 GHz</strong></div>
+            <div><span>MAX</span><strong>4.0 GHz</strong></div>
+            <div><span>TASKS</span><strong>284</strong></div>
+          </div>
+
+          <div class="system-block memory-block">
+            <div class="system-block-heading"><span>MEMORY</span><span>6.9 / 16 GB</span></div>
+            <div class="memory-grid" aria-hidden="true"></div>
+            <div class="swap-row"><span>SWAP</span><span class="swap-track"><i></i></span><strong>2.1 GB</strong></div>
+          </div>
+
+          <div class="system-block process-block">
+            <div class="system-block-heading"><span>TOP PROCESSES</span><span>CPU / MEM</span></div>
+            <div class="process-row"><span>556</span><strong>brave.exe</strong><span>0.6%</span><span>9.3%</span></div>
+            <div class="process-row"><span>4168</span><strong>Code.exe</strong><span>0.1%</span><span>22.9%</span></div>
+            <div class="process-row"><span>928</span><strong>svchost.exe</strong><span>0.1%</span><span>12.3%</span></div>
+            <div class="process-row"><span>8772</span><strong>explorer.exe</strong><span>0.1%</span><span>2.1%</span></div>
+            <div class="process-row"><span>3284</span><strong>eDEX-UI.exe</strong><span>0.0%</span><span>6.6%</span></div>
+          </div>
+
+          <div class="monitor-disclaimer">SYSTEM TELEMETRY DISPLAY / SAMPLE VALUES</div>
+        </section>
+
+        <div class="sidebar-footer">
+          <span>OPERATOR CONSOLE</span>
+          <span>BUILD 01.04</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">NIGHT CITY  /  VEHICLE NETWORK</div>
+            <h1>REMOTE <span>OPERATOR</span></h1>
+          </div>
+          <div class="clock-block">
+            <div class="eyebrow">LOCAL TIME</div>
+            <time id="clock">--:--:--</time>
+          </div>
+        </header>
+
+        <nav class="terminal-tabs" aria-label="Console panels">
+          <div class="terminal-tab selected">CONTROL_SESSION <span>01</span></div>
+          <div class="terminal-tab">VEHICLE_LINK <span>02</span></div>
+          <div class="terminal-tab">INPUT_MONITOR <span>03</span></div>
+          <div class="terminal-tab">SYSTEM_LOG <span>04</span></div>
+        </nav>
+
+        <section class="dashboard">
+          <section class="panel camera-panel" aria-label="Camera preview">
+            <div class="panel-heading">
+              <span class="panel-index">01</span>
+              <span>CAMERA</span>
+              <span class="camera-source">FRONT FEED / NO SIGNAL</span>
+            </div>
+            <div class="camera-screen">
+              <div class="camera-crosshair" aria-hidden="true"></div>
+              <div class="camera-message">
+                <span class="camera-status-mark"></span>
+                <strong>CAMERA OFFLINE</strong>
+                <span>NO VIDEO SOURCE CONNECTED</span>
+              </div>
+              <span class="camera-coordinate coordinate-top">CAM 01  /  FRONT</span>
+              <span class="camera-coordinate coordinate-bottom">SIGNAL: --  ·  FPS: --</span>
+              <span class="camera-corner corner-tl"></span>
+              <span class="camera-corner corner-tr"></span>
+              <span class="camera-corner corner-bl"></span>
+              <span class="camera-corner corner-br"></span>
+            </div>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel link-panel">
+              <div class="panel-heading">
+                <span class="panel-index">02</span>
+                <span>VEHICLE LINK</span>
+                <span class="live-tag"><i></i> MQTT</span>
+              </div>
+              <div class="link-visual">
+                <div class="link-ring"><span id="ring-status">WAIT</span></div>
+                <div class="link-copy">
+                  <div class="eyebrow">CONNECTION</div>
+                  <strong id="link-state">STANDBY</strong>
+                </div>
+              </div>
+              <div class="link-details">
+                <div class="data-row"><span>PROTOCOL</span><strong>MQTT / TLS</strong></div>
+                <div class="data-row"><span>TOPIC</span><strong id="topic-short"></strong></div>
+              </div>
+            </section>
+
+            <section class="panel telemetry-panel">
+              <div class="panel-heading">
+                <span class="panel-index">03</span>
+                <span>ACTIVE COMMAND</span>
+                <span class="live-tag"><i></i> LIVE</span>
+              </div>
+              <div class="active-command" id="active-command">STOP</div>
+              <div class="command-subtitle" id="command-feedback">AWAITING INPUT</div>
+              <div class="command-meter"><span id="command-meter-fill"></span></div>
+              <div class="monitor-caption">LINK MESSAGE</div>
+              <div class="connection-message" id="connection-message">Waiting for Python MQTT backend…</div>
+            </section>
+
+            <section class="panel drive-panel">
+              <div class="panel-heading">
+                <span class="panel-index">04</span>
+                <span>DRIVE CONTROL</span>
+                <span class="control-mode">HOLD TO MOVE</span>
+              </div>
+              <div class="drive-pad" aria-label="Vehicle drive controls">
+                <button class="drive-button forward" data-command="FORWARD" aria-label="Forward">
+                  <span class="arrow">↑</span><span>FORWARD</span><kbd>W</kbd>
+                </button>
+                <button class="drive-button left" data-command="LEFT" aria-label="Left">
+                  <span class="arrow">←</span><span>LEFT</span><kbd>A</kbd>
+                </button>
+                <button class="drive-button stop" data-command="STOP" aria-label="Stop">
+                  <span class="stop-icon">■</span><span>EMERGENCY<br>STOP</span><kbd>SPACE</kbd>
+                </button>
+                <button class="drive-button right" data-command="RIGHT" aria-label="Right">
+                  <span class="arrow">→</span><span>RIGHT</span><kbd>D</kbd>
+                </button>
+                <button class="drive-button backward" data-command="BACKWARD" aria-label="Reverse">
+                  <span class="arrow">↓</span><span>REVERSE</span><kbd>S</kbd>
+                </button>
+              </div>
+              <div class="mic-control-row">
+                <div class="mic-caption">
+                  <span class="mic-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="9" y="3" width="6" height="12" rx="3"></rect>
+                      <path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"></path>
+                    </svg>
+                  </span>
+                  <span><strong>MICROPHONE</strong><small>UI CONTROL ONLY</small></span>
+                </div>
+                <button
+                  type="button"
+                  class="mic-toggle"
+                  id="mic-toggle"
+                  aria-pressed="false"
+                  aria-label="Turn microphone UI on"
+                >
+                  <span class="mic-toggle-state" id="mic-toggle-state">OFF</span>
+                  <span class="toggle-track"><i></i></span>
+                </button>
+              </div>
+            </section>
+          </aside>
+        </section>
+
+        <section class="panel terminal-panel">
+          <div class="panel-heading">
+            <span class="panel-index">05</span>
+            <span>TERMINAL</span>
+            <span class="terminal-path">RC_CRAWLER / SYSTEM CONSOLE</span>
+            <span class="log-count" id="log-count">0 EVENTS</span>
+          </div>
+          <div class="event-log" id="event-log" aria-live="polite">
+            <div class="log-empty">SYSTEM READY — WAITING FOR EVENTS<span class="terminal-cursor"></span></div>
+          </div>
+        </section>
+
+        <footer class="main-footer">
+          <span>RC CRAWLER CONTROL INTERFACE</span>
+          <span>PYTHON MQTT CORE <i></i> ELECTRON UI</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

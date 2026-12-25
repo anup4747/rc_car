@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RC Crawler Console
 
-## Getting Started
+The controller uses an Electron desktop interface and keeps MQTT communication
+in the Python backend.
 
-First, run the development server:
+## Requirements
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Python 3
+- Node.js and npm
+- The `paho-mqtt` Python package
+
+Install the JavaScript dependency once from this folder:
+
+```powershell
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+After installation, run `python .\main.py` to open the desktop interface.
+You can also use `npm start` directly.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+If Python is not available as `python` on your `PATH`, set `PYTHON` to the
+Python executable before starting the desktop app:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```powershell
+$env:PYTHON = "C:\path\to\python.exe"
+python .\main.py
+```
 
-## Learn More
+The desktop UI uses the MQTT connection settings in `main.py`. Drive with
+WASD or the arrow keys; release a movement key to send STOP. The on-screen
+controls also work by holding a direction and releasing it to stop.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The microphone switch is a visual UI control only; it does not request
+microphone access or capture audio. The system monitor is a static display
+mockup and does not read live computer telemetry.
